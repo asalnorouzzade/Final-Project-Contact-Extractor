@@ -4,7 +4,10 @@ This project was developed as the final project of the AIM Academy Summer Bootca
 This is my Python project. It reads a txt file and finds email addresses and phone numbers in it. At the end, it shows how many emails and phone numbers were found and lists them in a simple report.
 
 ## Installation
-I used Python's built-in libraries in this project, so I don't need to install any extra packages. I just need to have Python installed on my system.
+I used the openpyxl library to save contacts in an Excel file. First, make sure Python is installed on your system. Then, install the required package using this command:
+```bash
+pip install -r requirements.txt
+```
 
 ## How to Run
 To run my project:
@@ -14,8 +17,7 @@ To run my project:
 ```bash
 python src/main.py
 ```
-4. When the program asks for the file path, enter your txt file path.
-For example:
+4. When the program asks for the file path, enter your txt file path. For example:
 ```text
 input/contacts.txt
 ```
@@ -26,10 +28,15 @@ My project has the following folders and files:
 Final Project-Contact Extractor/
 │
 ├── input/
+│   ├── contacts_copy.txt
 │   └── contacts.txt
+│
+├── output/
+│   └── contacts.xlsx
 │
 ├── src/
 │   ├── contact_extractor.py
+│   ├── excel_handler.py
 │   ├── file_handler.py
 │   ├── main.py
 │   └── report.py
@@ -47,6 +54,9 @@ Final Project-Contact Extractor/
 - Finds and counts emails and phone numbers in the text.
 - Shows results in a simple report.
 - Shows an error message if the file does not exist.
+- Saves extracted emails and phone numbers in an Excel file.
+- Removes extracted contacts from the original txt file after saving them successfully.
+- Handles errors when saving the Excel file or updating the txt file.
 
 ## Sample Input
 Example of the text file (`contacts.txt`):
@@ -73,6 +83,8 @@ Invalid examples that must NOT be extracted: ali@@test, user@.com, 0912345
 
 ## Sample Output
 ```text
+Contacts were saved to Excel successfully.
+Contacts were removed from the TXT file successfully.
 ===== Contact Report =====
 
 Emails found: 3
@@ -88,8 +100,7 @@ Phone numbers found: 4
 ```
 
 ## Testing
-I used Python's unittest to test my project and make sure it works correctly.
-To run the tests, use this command:
+I used Python's unittest to test my project and make sure it works correctly. To run the tests, use this command:
 ```bash
 python -m unittest discover -s test -v
 ```
@@ -97,6 +108,8 @@ I tested:
 - Valid and invalid emails and phone numbers.
 - Empty files.
 - Files that do not exist.
+- Saving contacts to an Excel file.
+- Removing contacts from a txt file while keeping the other text.
 
 ## Team Members
 - Asal Norouzzade-Individual Project
